@@ -527,9 +527,17 @@ async function privateReplyToComment(commentId, text) {
    ============================================================ */
 app.get('/', (req, res) => res.send(`${CONFIG.BOT_NAME} bot for ${CONFIG.BUSINESS_NAME} is running ✅`));
 
-app.listen(PORT, () => {
-  console.log(`🚀 ${CONFIG.BOT_NAME} bot listening on port ${PORT}`);
-  console.log(`   AUTO_SEND: ${CONFIG.AUTO_SEND ? 'ON (live replies)' : 'OFF (draft/testing mode)'}`);
-  console.log(`   Comment automation: ${CONFIG.COMMENT_AUTO_REPLY_ENABLED ? 'ON' : 'OFF'}`);
-  console.log(`   Lead capture: ${LEADS_WEBHOOK_URL ? 'Google Sheets connected' : 'console-only (set LEADS_WEBHOOK_URL to save to Sheets)'}`);
-});
+// Running standalone (Render, Railway, `node server.js`, `npm start`): bind a port.
+// Running on Vercel: this file is required as a module, not executed directly —
+// skip app.listen() and export the Express app so @vercel/node can call it as a
+// serverless function instead. See ../vercel.json.
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`🚀 ${CONFIG.BOT_NAME} bot listening on port ${PORT}`);
+    console.log(`   AUTO_SEND: ${CONFIG.AUTO_SEND ? 'ON (live replies)' : 'OFF (draft/testing mode)'}`);
+    console.log(`   Comment automation: ${CONFIG.COMMENT_AUTO_REPLY_ENABLED ? 'ON' : 'OFF'}`);
+    console.log(`   Lead capture: ${LEADS_WEBHOOK_URL ? 'Google Sheets connected' : 'console-only (set LEADS_WEBHOOK_URL to save to Sheets)'}`);
+  });
+}
+
+module.exports = app;

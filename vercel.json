@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "obra-messenger-bot/server.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "obra-messenger-bot/server.js" }
+  ]
+}

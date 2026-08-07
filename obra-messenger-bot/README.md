@@ -56,6 +56,25 @@ npm start
 ```
 In another terminal: `npx ngrok http 3000` — copy the `https://...ngrok...` URL it gives you.
 
+**Option C — Vercel (this repo's own preview/production URL)**
+This repo includes a root [`vercel.json`](../vercel.json) that runs `server.js`
+as a serverless function, so the Vercel deployment this repo already
+auto-builds on every push will serve the bot instead of 404ing.
+1. In the Vercel project dashboard → **Settings → Environment Variables**, add
+   `VERIFY_TOKEN`, `PAGE_ACCESS_TOKEN`, `GEMINI_API_KEY`, and optionally
+   `LEADS_WEBHOOK_URL` (same values as `.env.example`) — Vercel deployments
+   can't read your local `.env` file, this has to be set in the dashboard.
+2. Redeploy (push any commit, or click **Redeploy** in Vercel).
+3. Visiting the deployment URL should now show *"Anna bot for OBRA Office
+   Furniture is running ✅"* instead of `404: NOT_FOUND`.
+4. ⚠️ **Known limitation:** Vercel functions are serverless — every cold start
+   loses in-memory state (who's paused, conversation history, scheduled
+   follow-ups). Inbox auto-reply, comment automation, AI answers, and lead
+   capture all still work; the follow-up nudge and multi-turn memory just
+   won't be reliable. **Render (Option A) is still the recommended host** for
+   the full feature set — use Vercel only if you specifically want this
+   repo's own URL to work.
+
 ## 4. Connect the Google Sheets lead capture
 
 1. Follow the setup steps at the top of
