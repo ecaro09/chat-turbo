@@ -14,6 +14,13 @@ it won't invent prices or stock.
   - Railway.app
   - Or run locally with `ngrok` for testing
 
+> **Not for Vercel.** This bot runs as a persistent Express server
+> (`app.listen()`), not a Vercel serverless function, so it won't work if
+> deployed there — use Render/Railway/etc. above instead. If this GitHub repo
+> is connected to a Vercel project (Vercel → Project → Settings → Git →
+> Disconnect), you can unplug that integration so pushes stop triggering
+> deployments that don't actually serve the bot.
+
 ## 2. Create the Meta App
 
 1. Go to https://developers.facebook.com/apps → **Create App** → type: *Business*.
