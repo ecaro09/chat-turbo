@@ -31,11 +31,25 @@ it won't invent prices or stock.
 ## 3. Deploy the bot
 
 **Option A — Render.com (free, recommended)**
-1. Push this folder to a GitHub repo.
-2. On Render: New → Web Service → connect the repo.
-3. Build command: `npm install` — Start command: `npm start`.
-4. Add environment variables (from your `.env`) in Render's dashboard.
-5. Deploy. Render gives you a URL like `https://obra-bot.onrender.com`.
+
+This repo includes a `render.yaml` Blueprint, so Render can configure
+everything (build command, start command, health check) automatically:
+
+1. Push this repo to GitHub (already done if you're reading this on GitHub).
+2. On Render: **New** → **Blueprint** → connect this repo → Render detects
+   `render.yaml` and proposes the `obra-messenger-bot` web service.
+3. On the "Environment Variables" step, fill in the three required secrets
+   (they're intentionally left blank in the blueprint, never committed):
+   - `VERIFY_TOKEN` — any string you make up (must match the Meta webhook setup)
+   - `PAGE_ACCESS_TOKEN` — from Meta App → Messenger → Access Tokens
+   - `GEMINI_API_KEY` — from https://aistudio.google.com/apikey
+4. Click **Apply**/**Deploy**. Render gives you a URL like
+   `https://obra-messenger-bot.onrender.com`.
+
+Don't have `render.yaml` picked up, or prefer manual setup? Use **New → Web
+Service** instead, connect the repo, and set Build command `npm install` /
+Start command `npm start` / Health Check Path `/`, then add the same three
+environment variables by hand.
 
 **Option B — test locally first**
 ```bash
